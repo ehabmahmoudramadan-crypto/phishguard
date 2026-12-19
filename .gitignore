@@ -1,0 +1,8 @@
+node_modules/
+dist/
+research/out/
+research/data/tranco_top1m_2026-12-18.csv
+*.pyc
+__pycache__/
+.DS_Store
+tsconfig.tsbuildinfo
