@@ -1,0 +1,16 @@
+{
+ "phishing": {
+  "n": 300,
+  "flagged": 300,
+  "rate": 1.0,
+  "median_score": 1.0
+ },
+ "benign": {
+  "n": 300,
+  "flagged": 3,
+  "rate": 0.01,
+  "median_score": 0.0185
+ },
+ "threshold": 0.53,
+ "built_at": "2026-12-19T00:35:00Z"
+}

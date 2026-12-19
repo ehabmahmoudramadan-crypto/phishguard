@@ -1,0 +1,96 @@
+{
+ "built_at": "2026-12-19",
+ "note": "Real URLs captured on 19 Dec 2026, labelled by their source. The three constructed rows exist to show the hard-signal layer and are labelled as constructed; they were never in training or evaluation.",
+ "cases": [
+  {
+   "id": "PG-552E9A",
+   "url": "https://reviewonevent.shop/",
+   "source": "OpenPhish feed, 19 Dec",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-9AA47E",
+   "url": "https://www.lutzmaildepot.com/Products-Services/Packing/Professional-Packing",
+   "source": "OpenPhish feed, 19 Dec",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-3F63C9",
+   "url": "http://couriersplease.addllt.com/",
+   "source": "OpenPhish feed, 19 Dec",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-8C178D",
+   "url": "http://amazon-order-827b23.netlify.app/",
+   "source": "OpenPhish feed, 19 Dec",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-B4737B",
+   "url": "http://midafw.eventzones.de/",
+   "source": "OpenPhish feed, 19 Dec",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-CD2BD9",
+   "url": "https://s3.us-east-005.backblazeb2.com/sasktel.net/index.html",
+   "source": "OpenPhish feed, 19 Dec",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-7D91E4",
+   "url": "https://google.com",
+   "source": "Tranco top 300, 18 Dec",
+   "label": "popular"
+  },
+  {
+   "id": "PG-99F69F",
+   "url": "https://doubleclick.net",
+   "source": "Tranco top 300, 18 Dec",
+   "label": "popular"
+  },
+  {
+   "id": "PG-8305DB",
+   "url": "https://intuit.com",
+   "source": "Tranco top 300, 18 Dec",
+   "label": "popular"
+  },
+  {
+   "id": "PG-8E62F9",
+   "url": "https://manulife-sinochem.com",
+   "source": "Tranco top 300, 18 Dec",
+   "label": "popular"
+  },
+  {
+   "id": "PG-465B5A",
+   "url": "https://theguardian.com",
+   "source": "Tranco top 300, 18 Dec",
+   "label": "popular"
+  },
+  {
+   "id": "PG-C54350",
+   "url": "https://researchgate.net",
+   "source": "Tranco top 300, 18 Dec",
+   "label": "popular"
+  },
+  {
+   "id": "PG-55F7F4",
+   "url": "https://microsoft-login-verify.com/account/security",
+   "source": "constructed example",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-2C92A5",
+   "url": "https://netflix-billing-update.info/payment/confirm",
+   "source": "constructed example",
+   "label": "phishing"
+  },
+  {
+   "id": "PG-0D7DEA",
+   "url": "https://bit.ly/3xQ-security-alert",
+   "source": "constructed example",
+   "label": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+ "set_a": {
+  "label": "Academic benchmark",
+  "name": "PhiUSIIL (2024)",
+  "rows": 235795,
+  "metrics": {
+   "logreg": {
+    "domain_split": {
+     "accuracy": 0.9922,
+     "precision": 0.999,
+     "recall": 0.9839,
+     "f1": 0.9914,
+     "roc_auc": 0.999,
+     "false_positive_rate": 0.0008,
+     "tp": 16459,
+     "fp": 17,
+     "tn": 20250,
+     "fn": 270
+    },
+    "random_split": {
+     "accuracy": 0.9952,
+     "precision": 0.9996,
+     "recall": 0.9891,
+     "f1": 0.9943,
+     "roc_auc": 0.9988,
+     "false_positive_rate": 0.0003,
+     "tp": 14899,
+     "fp": 6,
+     "tn": 20301,
+     "fn": 164
+    },
+    "fit_seconds": 0.1,
+    "single_url_ms": 0.096,
+    "fit_rows": 90000
+   },
+   "rf": {
+    "domain_split": {
+     "accuracy": 0.9933,
+     "precision": 0.9996,
+     "recall": 0.9855,
+     "f1": 0.9925,
+     "roc_auc": 0.999,
+     "false_positive_rate": 0.0003,
+     "tp": 16487,
+     "fp": 6,
+     "tn": 20261,
+     "fn": 242
+    },
+    "random_split": {
+     "accuracy": 0.9971,
+     "precision": 0.9999,
+     "recall": 0.9934,
+     "f1": 0.9966,
+     "roc_auc": 0.9993,
+     "false_positive_rate": 0.0001,
+     "tp": 14963,
+     "fp": 2,
+     "tn": 20305,
+     "fn": 100
+    },
+    "fit_seconds": 2.8,
+    "single_url_ms": 2.049,
+    "fit_rows": 90000
+   },
+   "xgb": {
+    "domain_split": {
+     "accuracy": 0.9943,
+     "precision": 0.9995,
+     "recall": 0.9879,
+     "f1": 0.9937,
+     "roc_auc": 0.999,
+     "false_positive_rate": 0.0004,
+     "tp": 16527,
+     "fp": 9,
+     "tn": 20258,
+     "fn": 202
+    },
+    "random_split": {
+     "accuracy": 0.9975,
+     "precision": 0.9997,
+     "recall": 0.9944,
+     "f1": 0.997,
+     "roc_auc": 0.9992,
+     "false_positive_rate": 0.0002,
+     "tp": 14978,
+     "fp": 4,
+     "tn": 20303,
+     "fn": 85
+    },
+    "fit_seconds": 1.3,
+    "single_url_ms": 0.123,
+    "fit_rows": 90000
+   },
+   "mlp": {
+    "domain_split": {
+     "accuracy": 0.9959,
+     "precision": 0.9995,
+     "recall": 0.9915,
+     "f1": 0.9955,
+     "roc_auc": 0.9991,
+     "false_positive_rate": 0.0004,
+     "tp": 16587,
+     "fp": 9,
+     "tn": 20258,
+     "fn": 142
+    },
+    "random_split": {
+     "accuracy": 0.9973,
+     "precision": 0.9997,
+     "recall": 0.9941,
+     "f1": 0.9969,
+     "roc_auc": 0.9991,
+     "false_positive_rate": 0.0002,
+     "tp": 14974,
+     "fp": 5,
+     "tn": 20302,
+     "fn": 89
+    },
+    "fit_seconds": 1.5,
+    "single_url_ms": 0.1,
+    "fit_rows": 90000
+   }
+  },
+  "note": "The benign half of this set is almost entirely bare domain roots while the phishing half carries paths, so length and path features separate the classes on their own. Scores here are a ceiling, not a capability."
+ },
+ "set_b": {
+  "label": "Field mix",
+  "name": "PhiUSIIL + blocklist + popular domains",
+  "rows": 527666,
+  "metrics": {
+   "logreg": {
+    "domain_split": {
+     "accuracy": 0.9,
+     "precision": 0.9297,
+     "recall": 0.8597,
+     "f1": 0.8933,
+     "roc_auc": 0.964,
+     "false_positive_rate": 0.0618,
+     "tp": 34704,
+     "fp": 2625,
+     "tn": 39874,
+     "fn": 5662
+    },
+    "random_split": {
+     "accuracy": 0.894,
+     "precision": 0.92,
+     "recall": 0.8435,
+     "f1": 0.8801,
+     "roc_auc": 0.9559,
+     "false_positive_rate": 0.0628,
+     "tp": 30792,
+     "fp": 2679,
+     "tn": 39967,
+     "fn": 5712
+    },
+    "fit_seconds": 0.2,
+    "single_url_ms": 0.097,
+    "fit_rows": 90000
+   },
+   "rf": {
+    "domain_split": {
+     "accuracy": 0.9162,
+     "precision": 0.9417,
+     "recall": 0.8827,
+     "f1": 0.9112,
+     "roc_auc": 0.9734,
+     "false_positive_rate": 0.0519,
+     "tp": 35630,
+     "fp": 2206,
+     "tn": 40293,
+     "fn": 4736
+    },
+    "random_split": {
+     "accuracy": 0.914,
+     "precision": 0.9378,
+     "recall": 0.8713,
+     "f1": 0.9033,
+     "roc_auc": 0.9722,
+     "false_positive_rate": 0.0495,
+     "tp": 31806,
+     "fp": 2109,
+     "tn": 40537,
+     "fn": 4698
+    },
+    "fit_seconds": 3.8,
+    "single_url_ms": 1.881,
+    "fit_rows": 90000
+   },
+   "xgb": {
+    "domain_split": {
+     "accuracy": 0.9169,
+     "precision": 0.9487,
+     "recall": 0.8767,
+     "f1": 0.9113,
+     "roc_auc": 0.9744,
+     "false_positive_rate": 0.045,
+     "tp": 35390,
+     "fp": 1913,
+     "tn": 40586,
+     "fn": 4976
+    },
+    "random_split": {
+     "accuracy": 0.9142,
+     "precision": 0.9432,
+     "recall": 0.8662,
+     "f1": 0.9031,
+     "roc_auc": 0.9719,
+     "false_positive_rate": 0.0447,
+     "tp": 31620,
+     "fp": 1905,
+     "tn": 40741,
+     "fn": 4884
+    },
+    "fit_seconds": 1.3,
+    "single_url_ms": 0.129,
+    "fit_rows": 90000
+   },
+   "mlp": {
+    "domain_split": {
+     "accuracy": 0.9151,
+     "precision": 0.9394,
+     "recall": 0.8826,
+     "f1": 0.9101,
+     "roc_auc": 0.9724,
+     "false_positive_rate": 0.0541,
+     "tp": 35628,
+     "fp": 2300,
+     "tn": 40199,
+     "fn": 4738
+    },
+    "random_split": {
+     "accuracy": 0.9096,
+     "precision": 0.9328,
+     "recall": 0.8664,
+     "f1": 0.8984,
+     "roc_auc": 0.9661,
+     "false_positive_rate": 0.0535,
+     "tp": 31627,
+     "fp": 2280,
+     "tn": 40366,
+     "fn": 4877
+    },
+    "fit_seconds": 2.4,
+    "single_url_ms": 0.097,
+    "fit_rows": 90000
+   }
+  },
+  "note": "Real blocklist entries and real popular domains, both reduced to root URLs and matched in size, so no class wins on URL shape. This is the set the shipped model is trained on."
+ },
+ "probe": {
+  "phishing": {
+   "n": 300,
+   "flagged": 300,
+   "rate": 1.0,
+   "median_score": 1.0
+  },
+  "benign": {
+   "n": 300,
+   "flagged": 3,
+   "rate": 0.01,
+   "median_score": 0.0185
+  }
+ },
+ "shap": [
+  {
+   "feature": "is_https",
+   "mean_abs_shap": 2.4201
+  },
+  {
+   "feature": "path_length",
+   "mean_abs_shap": 1.609
+  },
+  {
+   "feature": "tld_risk",
+   "mean_abs_shap": 1.0024
+  },
+  {
+   "feature": "host_dots",
+   "mean_abs_shap": 0.8555
+  },
+  {
+   "feature": "url_length",
+   "mean_abs_shap": 0.7574
+  },
+  {
+   "feature": "host_entropy",
+   "mean_abs_shap": 0.4223
+  },
+  {
+   "feature": "longest_host_token",
+   "mean_abs_shap": 0.4197
+  },
+  {
+   "feature": "host_tokens",
+   "mean_abs_shap": 0.2415
+  },
+  {
+   "feature": "digit_ratio",
+   "mean_abs_shap": 0.1774
+  },
+  {
+   "feature": "subdomain_depth",
+   "mean_abs_shap": 0.1628
+  },
+  {
+   "feature": "host_hyphens",
+   "mean_abs_shap": 0.1217
+  },
+  {
+   "feature": "host_digits",
+   "mean_abs_shap": 0.0999
+  },
+  {
+   "feature": "host_length",
+   "mean_abs_shap": 0.0943
+  },
+  {
+   "feature": "url_slashes",
+   "mean_abs_shap": 0.0937
+  },
+  {
+   "feature": "suspicious_words",
+   "mean_abs_shap": 0.0315
+  },
+  {
+   "feature": "brand_in_host",
+   "mean_abs_shap": 0.0277
+  },
+  {
+   "feature": "is_punycode",
+   "mean_abs_shap": 0.0026
+  },
+  {
+   "feature": "query_length",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "is_ip_host",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "has_at_symbol",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "path_double_slash",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "query_params",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "path_segments",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "brand_in_path",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "has_port",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "special_ratio",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "has_executable_ext",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "is_shortener",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "path_is_root",
+   "mean_abs_shap": 0.0
+  }
+ ],
+ "sources": {
+  "phiusiil": {
+   "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+   "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+   "rows": 235795
+  },
+  "phishing_army": {
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "fetched": "2026-12-19",
+   "sha256": "bfc722c2d69b16b0ec4639a46a4ac723bf9fca075e6ea13633b7f05c892aded9",
+   "rows": 144801
+  },
+  "tranco": {
+   "url": "https://tranco-list.eu/list/YZQXG",
+   "list_created": "2026-12-18",
+   "sha256": "516b8b41fd1ffcc583b2862119d773f7eb2f235b69f4f94be113c967f29d8918",
+   "rows": 149959
+  },
+  "openphish": {
+   "url": "https://openphish.com/feed.txt",
+   "fetched": "2026-12-19",
+   "sha256": "bcc1c8829e4e90e2b1fb6fc67e70a89621c1ff98f7b93ac78142efa2f20c665b",
+   "rows": 300
+  }
+ }
+}
