@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ModelCard, ModelMetrics, OperatingPoint } from '../lib/model'
 import { Panel, SkeletonRows } from '../components/ui'
+import { useCountUp } from '../lib/motion'
 
 export interface DatasetBlock {
   label: string
@@ -76,24 +77,32 @@ export default function ResearchView({
       <div className="kpi-grid">
         <div className="kpi">
           <div className="kpi-label">shipped model F1</div>
-          <div className="kpi-value">{shipped.f1.toFixed(3)}</div>
+          <div className="kpi-value">
+            <Figure value={shipped.f1} decimals={3} />
+          </div>
           <div className="kpi-note">logistic regression, field mix, domain split</div>
         </div>
         <div className="kpi">
           <div className="kpi-label">best model F1</div>
-          <div className="kpi-value">{block.metrics[best].domain_split.f1.toFixed(3)}</div>
+          <div className="kpi-value">
+            <Figure value={block.metrics[best].domain_split.f1} decimals={3} />
+          </div>
           <div className="kpi-note">{MODEL_NAME[best]} on the same split</div>
         </div>
         <div className="kpi">
           <div className="kpi-label">live phishing caught</div>
-          <div className="kpi-value">{Math.round(research.probe.phishing.rate * 100)}%</div>
+          <div className="kpi-value">
+            <Figure value={research.probe.phishing.rate * 100} decimals={0} suffix="%" />
+          </div>
           <div className="kpi-note">
             {research.probe.phishing.flagged} of {research.probe.phishing.n} OpenPhish URLs, 19 Dec
           </div>
         </div>
         <div className="kpi">
           <div className="kpi-label">live popular flagged</div>
-          <div className="kpi-value">{Math.round(research.probe.benign.rate * 100)}%</div>
+          <div className="kpi-value">
+            <Figure value={research.probe.benign.rate * 100} decimals={0} suffix="%" />
+          </div>
           <div className="kpi-note">
             {research.probe.benign.flagged} of {research.probe.benign.n} Tranco top-300 domains
           </div>
@@ -119,7 +128,7 @@ export default function ResearchView({
         </button>
       </div>
 
-      <div className="stack">
+      <div className="stack enter" key={set}>
         <Panel title={block.name} hint={`${block.rows.toLocaleString()} URLs`}>
           <p className="tiny muted" style={{ marginTop: 0, lineHeight: 1.65 }}>
             {block.note}
@@ -209,6 +218,16 @@ export default function ResearchView({
         </Panel>
       </div>
     </main>
+  )
+}
+
+function Figure({ value, decimals = 0, suffix = '' }: { value: number; decimals?: number; suffix?: string }) {
+  const shown = useCountUp(value, 700, decimals)
+  return (
+    <>
+      {shown}
+      {suffix}
+    </>
   )
 }
 

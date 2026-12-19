@@ -159,6 +159,9 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main">
+        Skip to the analysis
+      </a>
       <aside className="rail">
         <div className="brand">
           <div className="brand-mark">
@@ -232,7 +235,13 @@ export default function App() {
             </div>
           </main>
         ) : view === 'analyze' ? (
-          <AnalyzeView card={card} reputation={reputation} repError={repError} preset={preset} />
+          <AnalyzeView
+            card={card}
+            reputation={reputation}
+            repError={repError}
+            preset={preset}
+            research={research}
+          />
         ) : view === 'queue' ? (
           <QueueView queue={queue} card={card} reputation={reputation} onOpen={openCase} />
         ) : view === 'research' ? (

@@ -85,7 +85,21 @@ export default function QueueView({
             </thead>
             <tbody>
               {scored.map((row) => (
-                <tr key={row.id} className="row-button" onClick={() => onOpen(row.url)} title="Open in the analyzer">
+                <tr
+                  key={row.id}
+                  className="row-button"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open ${row.url} in the analyzer`}
+                  onClick={() => onOpen(row.url)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      onOpen(row.url)
+                    }
+                  }}
+                  title="Open in the analyzer"
+                >
                   <td className="mono nowrap">{row.id}</td>
                   <td className="mono wrap">{row.url}</td>
                   <td className="tiny muted nowrap">{row.source}</td>
