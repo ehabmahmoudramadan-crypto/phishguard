@@ -5,6 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/phishguard/',
   plugins: [react()],
-  build: { outDir: 'dist', sourcemap: false },
+  build: { outDir: 'docs', sourcemap: false },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 })

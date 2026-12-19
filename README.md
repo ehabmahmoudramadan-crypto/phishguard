@@ -8,6 +8,10 @@ There is no backend, no API key and no telemetry.
 
 **Live:** https://ehabmahmoudramadan-crypto.github.io/phishguard/
 
+The published site is the built output in `docs/`, served by GitHub Pages from
+the main branch. `npm run build` regenerates it; the commit history of the
+source is the history of the project.
+
 ## What actually runs
 
 | Part | Status |
@@ -92,7 +96,7 @@ DS=b EXPORT=1 ONLY=  python research/train.py models   # export + parity fixture
 DS=b python research/train.py probe
 python research/build_reputation.py
 python research/publish_assets.py
-npm install && npm test && npm run build
+npm install && npm test && npm run build   # writes docs/
 ```
 
 `python research/train.py` stages the work because the research box has one
