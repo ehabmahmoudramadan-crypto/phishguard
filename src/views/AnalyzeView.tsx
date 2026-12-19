@@ -5,6 +5,8 @@ import type { EmailAnalysis } from '../lib/email'
 import { analyseEmail } from '../lib/email'
 import type { ReputationSnapshot } from '../lib/reputation'
 import { BandChip, Contributions, Panel, SignalList, SkeletonRows, Stat } from '../components/ui'
+import { useCountUp } from '../lib/motion'
+import type { ResearchData } from './ResearchView'
 
 const EXAMPLES: { label: string; value: string }[] = [
   { label: 'live feed URL', value: 'http://couriersplease.addllt.com/' },
@@ -33,11 +35,13 @@ export default function AnalyzeView({
   reputation,
   repError,
   preset,
+  research,
 }: {
   card: ModelCard | null
   reputation: ReputationSnapshot | null
   repError: string | null
   preset: string | null
+  research: ResearchData | null
 }) {
   const [tab, setTab] = useState<Tab>('url')
   const [input, setInput] = useState('')
@@ -113,16 +117,8 @@ export default function AnalyzeView({
   }
 
   return (
-    <main className="page">
-      <div className="page-head">
-        <div className="eyebrow">Triage</div>
-        <h1 className="page-title">Analyze a URL or an email</h1>
-        <p className="page-lede">
-          The model runs in this tab. Paste something suspicious and it extracts {card?.features.length ?? 29} URL
-          features, scores them with the trained model, then adds blocklist and lookalike checks. Every number below
-          is computed here, from files served next to this page.
-        </p>
-      </div>
+    <main className="page" id="main">
+      {!analysis && !email && card ? <Hero card={card} research={research} /> : null}
 
       <form className="analyzer" onSubmit={onSubmit}>
         <div className="analyzer-head">
@@ -240,13 +236,6 @@ export default function AnalyzeView({
       ) : null}
       {!analysis && !email && card ? (
         <>
-          <div className="empty mt-24">
-            <div className="empty-title">Nothing analyzed yet</div>
-            <p>
-              Paste a URL above, or switch to Email and drop in the raw message. The console keeps the evidence:
-              which features fired, what each one contributed, and which hard signals agreed.
-            </p>
-          </div>
           <div className="steps">
             <div className="step">
               <div className="step-num">01</div>
@@ -301,13 +290,13 @@ function UrlResult({
 
   return (
     <div className="stack mt-24">
-      <section className="verdict" data-band={analysis.band}>
+      <section className="verdict verdict-enter" data-band={analysis.band}>
         <div className="verdict-top">
           <div>
             <div className="eyebrow">Combined risk</div>
             <div className="score-block">
               <span className="score">
-                {score}
+                <AnimatedScore value={score} />
                 <small>/100</small>
               </span>
               <div className="score-meta">
@@ -498,6 +487,66 @@ function NextSteps({ analysis }: { analysis: Analysis }) {
   )
 }
 
+function AnimatedScore({ value }: { value: number }) {
+  const shown = useCountUp(value, 560, 0)
+  return <>{shown}</>
+}
+
+function Hero({ card, research }: { card: ModelCard; research: ResearchData | null }) {
+  const caught = research ? research.probe.phishing.flagged : 0
+  const caughtTotal = research ? research.probe.phishing.n : 300
+  const falseAlarms = research ? research.probe.benign.flagged : 0
+  const falseTotal = research ? research.probe.benign.n : 300
+  const f1 = card.metrics.logreg.domain_split.f1
+  const caughtCount = useCountUp(caught, 720, 0)
+  const falseCount = useCountUp(falseAlarms, 720, 0)
+  const f1Count = useCountUp(f1, 720, 3)
+  const featureCount = useCountUp(card.features.length, 720, 0)
+
+  return (
+    <section className="hero enter">
+      <div className="hero-copy">
+        <div className="hero-kicker">Live model · no server · no API key</div>
+        <h1 className="hero-title">
+          Phishing triage that <em>shows its work</em>.
+        </h1>
+        <p className="hero-lede">
+          {card.features.length} URL features, a trained model and dated reputation snapshots run in this tab. Paste a
+          link or a whole email and you get a score, the evidence behind it, and the exact weight of every signal.
+        </p>
+      </div>
+      <div className="hero-figures">
+        <div className="hero-figure">
+          <div className="hero-figure-value is-good">
+            {caughtCount}
+            <span style={{ color: 'var(--faint)', fontSize: '0.55em' }}>/{caughtTotal}</span>
+          </div>
+          <div className="hero-figure-label">live phishing URLs caught</div>
+          <div className="hero-figure-note">OpenPhish, 19 Dec · never trained on</div>
+        </div>
+        <div className="hero-figure">
+          <div className="hero-figure-value is-warn">
+            {falseCount}
+            <span style={{ color: 'var(--faint)', fontSize: '0.55em' }}>/{falseTotal}</span>
+          </div>
+          <div className="hero-figure-label">popular domains flagged</div>
+          <div className="hero-figure-note">Tranco top 300 · 1% false alarms</div>
+        </div>
+        <div className="hero-figure">
+          <div className="hero-figure-value">{f1Count}</div>
+          <div className="hero-figure-label">F1 on unseen domains</div>
+          <div className="hero-figure-note">domain-disjoint split</div>
+        </div>
+        <div className="hero-figure">
+          <div className="hero-figure-value">{featureCount}</div>
+          <div className="hero-figure-label">features, exact contributions</div>
+          <div className="hero-figure-note">0.10 ms per URL in the tab</div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function formatProbability(value: number): string {
   if (value >= 0.999) return '>99.9%'
   if (value <= 0.001) return '<0.1%'
@@ -529,13 +578,13 @@ function EmailResult({
 
   return (
     <div className="stack mt-24">
-      <section className="verdict" data-band={email.band}>
+      <section className="verdict verdict-enter" data-band={email.band}>
         <div className="verdict-top">
           <div>
             <div className="eyebrow">Message risk</div>
             <div className="score-block">
               <span className="score">
-                {score}
+                <AnimatedScore value={score} />
                 <small>/100</small>
               </span>
               <div className="score-meta">
@@ -593,8 +642,17 @@ function EmailResult({
                     <tr
                       key={link.href}
                       className="row-button"
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={link.href === selected?.href}
+                      aria-label={`Show evidence for ${link.href}`}
                       onClick={() => onSelectLink(link.href)}
-                      aria-selected={link.href === selected?.href}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          onSelectLink(link.href)
+                        }
+                      }}
                     >
                       <td className="mono wrap">{link.href}</td>
                       <td className="mono wrap tiny muted">{link.text || '-'}</td>
