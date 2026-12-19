@@ -993,8 +993,9 @@ a:hover { color: var(--signal); }
   }
   .brand { border-bottom: 0; padding: 10px 14px; white-space: nowrap; }
   .brand-sub { display: none; }
-  .nav { flex-direction: row; padding: 6px 8px; gap: 4px; }
-  .nav-item { white-space: nowrap; padding: 6px 9px; }
+  .nav { flex-direction: row; padding: 6px 6px; gap: 2px; }
+  .nav-item { white-space: nowrap; padding: 6px 7px; font-size: 12px; gap: 7px; }
+  .nav-item svg { flex: 0 0 13px; }
   .nav-count { display: none; }
   .rail-foot { display: none; }
   .topbar { display: none; }
@@ -1007,6 +1008,15 @@ a:hover { color: var(--signal); }
   .score { font-size: 44px; }
   .case-meta { text-align: left; margin-left: 0; }
   .examples { margin-left: 0; width: 100%; }
+}
+
+/* Below this width the rail genuinely has to scroll. Fade the right edge so the
+   cut is a deliberate cue rather than a tab sliced in half. */
+@media (max-width: 720px) {
+  .rail {
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), rgba(0, 0, 0, 0.25) 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), rgba(0, 0, 0, 0.25) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
